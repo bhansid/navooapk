@@ -29,7 +29,7 @@ jobs:
           flutter create --org com.navoo --project-name navoo --platforms android,ios .
           python3 ../scripts/patch_android.py
           flutter pub get
-      # Unsigned here; the upload key is kept privately and applied after the build.
+      # Unsigned here; the upload key is kept privately and applied after the build. minSdk 24 (Play automatic protection).
       - name: Build release app bundle
         working-directory: app
         run: |

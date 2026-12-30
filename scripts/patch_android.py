@@ -2,7 +2,7 @@
 import os, re, shutil, glob
 
 root = 'android/app'
-# Gradle: desugaring (needed by notifications), minSdk 23
+# Gradle: desugaring (needed by notifications), minSdk 24
 g = root + '/build.gradle.kts' if os.path.exists(root + '/build.gradle.kts') else root + '/build.gradle'
 s = open(g).read()
 kts = g.endswith('.kts')
@@ -10,8 +10,8 @@ if 'CoreLibraryDesugaring' not in s and 'coreLibraryDesugaring' not in s:
     s = re.sub(r'compileOptions\s*\{', 'compileOptions {\n        ' + ('isCoreLibraryDesugaringEnabled = true' if kts else 'coreLibraryDesugaringEnabled true'), s, count=1)
     s += ('\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n' if kts
           else "\ndependencies {\n    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'\n}\n")
-s = re.sub(r'minSdk\s*=\s*flutter\.minSdkVersion', 'minSdk = 23', s)
-s = re.sub(r'minSdkVersion\s+flutter\.minSdkVersion', 'minSdkVersion 23', s)
+s = re.sub(r'minSdk\s*=\s*flutter\.minSdkVersion', 'minSdk = 24', s)
+s = re.sub(r'minSdkVersion\s+flutter\.minSdkVersion', 'minSdkVersion 24', s)
 s = re.sub(r'ndkVersion\s*=\s*flutter\.ndkVersion', 'ndkVersion = "27.0.12077973"', s)
 open(g, 'w').write(s)
 
